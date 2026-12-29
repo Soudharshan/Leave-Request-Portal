@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leave Request Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Leave Request Portal</h1>
+    <div id="userbar" hidden><span id="who"></span><button id="logout">Log out</button></div>
+  </header>
+  <main>
+    <p id="msg" role="status"></p>
+
+    <section id="auth" class="card narrow">
+      <h2 id="authTitle">Log in</h2>
+      <form id="authForm">
+        <label id="nameRow" hidden>Name <input name="name" maxlength="100"></label>
+        <label>Email <input name="email" type="email" required></label>
+        <label>Password <input name="password" type="password" required minlength="8"></label>
+        <button id="authBtn">Log in</button>
+      </form>
+      <p><a href="#" id="toggle">New here? Register</a></p>
+    </section>
+
+    <section id="apply" class="card" hidden>
+      <h2>Apply for leave</h2>
+      <form id="leaveForm">
+        <label>Type
+          <select name="leave_type">
+            <option>Casual</option><option>Sick</option><option>Earned</option><option>On Duty</option>
+          </select>
+        </label>
+        <div class="row">
+          <label>From <input name="from_date" type="date" required></label>
+          <label>To <input name="to_date" type="date" required></label>
+        </div>
+        <label>Reason <textarea name="reason" rows="3" maxlength="500" required></textarea></label>
+        <button>Submit request</button>
+      </form>
+    </section>
+
+    <section id="list" class="card" hidden>
+      <h2 id="listTitle">My requests</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Name</th><th>Type</th><th>From</th><th>To</th><th>Reason</th><th>Status</th><th id="actHead">Action</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
